@@ -48,6 +48,13 @@ after(() => {
 	app.httpServer.close();
 });
 
+it('serves a configured relative static folder from the app working directory', async () => {
+	const res = await fetch(baseUrl + '/example.txt');
+	assert.equal(res.status, 200);
+	const text = await res.text();
+	assert.equal(text.trim(), 'static fixture');
+});
+
 describe('app.server.validate', () => {
 	it('strips unknown keys instead of rejecting them, using the configured options', async () => {
 		const res = await request('/validate/body', { method: 'POST', body: { name: 'a', extra: true } });

@@ -1,6 +1,9 @@
 {
 	"host": "127.0.0.1",
 	"logRequests": false,
+	"static": {
+		"./public": {}
+	},
 	"bodyParser": {
 		"json": {}
 	}

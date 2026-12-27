@@ -324,7 +324,7 @@ module.exports = require('spawnpoint').registerPlugin({
 		}
 		if (config.static) {
 			_.each(config.static, function(opts, folder) {
-				app[appNS].use(express.static(path.join(app.cwd + folder), opts));
+				app[appNS].use(express.static(path.join(app.cwd, folder), opts));
 			});
 		}
 
